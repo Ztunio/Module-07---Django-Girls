@@ -1,0 +1,15 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }} - My blog{% endblock %}
+
+{% block content %}
+  <div class="post">
+    <h2>{{ post.title }}</h2>
+    <p class="date">
+      {% if post.published_date %}
+        {{ post.published_date }}
+      {% endif %}
+    </p>
+    <p>{{ post.text|linebreaksbr }}</p>
+  </div>
+{% endblock %}
